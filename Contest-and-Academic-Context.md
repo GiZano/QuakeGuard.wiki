@@ -19,3 +19,8 @@ The development of QuakeGuard served as a comprehensive, full-stack educational 
 *   **Cryptography:** Practical implementation of public-key infrastructure (PKI) on resource-constrained devices.
 *   **Distributed Systems:** Asynchronous message brokers (Redis, MQTT) and spatial databases (PostGIS).
 *   **Modern Frontend:** React Native, WebSockets, and complex state management (Zustand/React Query).
+*   **On-Premise AI:** Local LLM inference (Ollama) for privacy-preserving report generation (v1.2.0).
+
+---
+
+*   **Back to:** [Home](Home)

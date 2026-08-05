@@ -28,3 +28,10 @@ This guide addresses common operational issues, system behaviors, and usage scen
     The Expo app features an exponential backoff reconnection strategy. However, if the backend restarts, you may need to force a reconnection by toggling the "Offline Mode" switch in the Settings tab off and on again.
 *   **Push Notifications not triggering:**
     Ensure you have granted notification permissions at the OS level. Notifications will only fire for payloads marked as `"CRITICAL"` with a magnitude $\ge$ 4.5.
+*   **AI Report shows "AI Report Unavailable":**
+    The report worker transitions to `FAILED` when inference fails or times out. Verify the `ai` profile is running (`docker compose --profile ai up -d`), that Ollama is healthy, and that `AI_REPORT_ENABLED=true` — see [AI Emergency Report Service](AI-Emergency-Report-Service).
+
+---
+
+*   **Related:** [Deployment & Operations Guide](Deployment-and-Operations-Guide)
+*   **Back to:** [Home](Home)
