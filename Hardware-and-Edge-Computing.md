@@ -26,6 +26,33 @@ The implementation utilizes a custom, memory-efficient `RingBuffer` template cla
 *   **Long-Term Window (LTA):** 1000 samples (10 seconds).
 *   **Trigger Condition:** An earthquake is registered when the STA/LTA ratio exceeds `1.8f`, provided the STA absolute value is above the noise floor.
 
+## FreeRTOS Task Architecture
+
+The firmware decouples acquisition from network latency via FreeRTOS:
+
+*   **`sensorTask` (priority 5):** Wakes every 10 ms to poll ADXL345, runs `SeismicDetector` (pure C++ `DetectionCore.h` shared with host SIL validation), pushes `SeismicEvent` to `eventQueue` on trigger.
+*   **`networkTask` (priority 1):** Consumes `eventQueue`, syncs time via NTP (`pool.ntp.org`), signs payload, dispatches via MQTT or serial fallback. Never blocks `sensorTask`.
+*   **`gnssTask` (optional, priority 2):** When `GNSS_ENABLED=1`, continuously feeds NMEA frames.
+
+## Zero-Trust Serial Fallback (v1.2.2)
+
+Since v1.2.2 the node tolerates complete MQTT/WiFi loss:
+
+*   **First-available-path dispatcher:** `MQTT → USB CDC Serial → Retention Ring` via `decidePath(mqttReachable, usbHostPresent, timeValid)` (pure, shared with `test_serial_fallback.cpp`).
+*   **Framing:** `SerialFallback.h` builds `[QG:FB]{"value":..,"sensor_id":..,"device_timestamp":..,"signature_hex":".."}` — byte-identical to MQTT JSON; marker filters CDC boot noise.
+*   **Host-aware routing:** `Serial.isConnected()` (HWCDC, `ARDUINO_USB_CDC_ON_BOOT=1`) distinguishes a real USB host from a charger; with no host, events are retained, not written to a dead port.
+*   **Retention ring:** Bounded `RetentionRing<100>` FIFO (oldest overwritten on overflow). On path recovery, events are drained in order and **re-signed** with current wall time so backend ±300 s replay window accepts them.
+*   **Offline wall clock:** NTP is opportunistic (`configTime`); at first sync `epochAtSync+millis()` anchors a software clock. No frame is emitted before `timeValid`.
+*   **Host bridge:** `firmware/tools/serial_bridge.py` tails `/dev/ttyACM0`, filters `[QG:FB]`, SSRF-validates URL, POSTs to `/readings/` with `X-API-Key` — same gate as MQTT bridge. Smoke-tested in `iot-ci.yml`.
+
+## Optional GNSS Subsystem (v1.3 Readiness, GNSS-ready since v1.2.1)
+
+An optional u-blox / NEO-6M / M8N on secondary UART (RX GPIO 0, TX GPIO 1, 9600 baud), compiled only with `GNSS_ENABLED=1`:
+
+*   **Last-known fix in NVS** (`quake-gnss`, ≤1 write/60 s): provisioning reports real coords even after cold boot.
+*   **Staleness:** Fix >10 s old → fallback to last-known; if none, coordinates omitted → backend assigns `Unknown Region`.
+*   **Scope:** NTP+PPS discipline deferred to v1.3; this module only pipes coordinates.
+
 ---
 
 *   **Previous:** [System Architecture & Overview](System-Architecture-and-Overview)
