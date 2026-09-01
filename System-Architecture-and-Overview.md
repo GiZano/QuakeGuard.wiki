@@ -15,7 +15,7 @@ The infrastructure is decoupled into three primary tiers:
 Following the v1.1.0 cloud migration, the architecture strictly separates pipelines:
 
 *   **Data Plane (Telemetry):** Flows exclusively through a HiveMQ Cloud Serverless broker on port 8883 (authenticated and TLS-encrypted). A Python MQTT bridge (`mqtt_subscriber.py`) forwards payloads to the internal FastAPI ingestion pipeline.
-*   **Control Plane (Provisioning & Management):** Device onboarding, cryptographic handshakes, and REST retrieval operations are routed through an ngrok HTTPS tunnel, directly exposing FastAPI endpoints.
+*   **Control Plane (Provisioning & Management):** Device onboarding, cryptographic handshakes, and REST retrieval operations are routed through a Cloudflare HTTPS tunnel, directly exposing FastAPI endpoints.
 
 ---
 

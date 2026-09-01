@@ -1,6 +1,6 @@
 # 🌋 QuakeGuard Technical Wiki
 
-Welcome to the official technical documentation for the QuakeGuard project (Release **v1.2.2 — Zero-Trust Serial Fallback**).
+Welcome to the official technical documentation for the QuakeGuard project (Release **v2.0.1 — Hybrid Infrastructure & GNSS Automation**).
 
 QuakeGuard is a distributed, high-throughput Earthquake Early Warning (EEW) system built on commodity IoT hardware and a Zero-Trust cloud architecture. The wiki is organized into focused topic pages below.
 
@@ -21,7 +21,13 @@ QuakeGuard is a distributed, high-throughput Earthquake Early Warning (EEW) syst
 *   [Troubleshooting & Usage Guide](Troubleshooting-and-Usage)
 *   [Contest & Academic Context](Contest-and-Academic-Context)
 
+## Project & Licensing Information
+
+*   **Software License:** QuakeGuard software (backend, mobile, firmware) is open-source and released under the GNU Affero General Public License v3.0 (AGPL-3.0).
+*   **Hardware License:** The QuakeGuard Printed Circuit Board (PCB) and related hardware designs are released under the CERN Open Hardware Licence (CERN-OHL).
+*   **Data Availability & Archival:** Stable releases of the project, including this whitepaper and the associated source code, are permanently archived on Zenodo and citable via the authoritative DOI identifier.
+
 ---
 
 *   **Back to:** [Repository README](https://github.com/GiZano/QuakeGuard)
-*   **Release:** [v1.2.2 — Zero-Trust Serial Fallback](https://github.com/GiZano/QuakeGuard/releases/tag/v1.2.2) — [Whitepaper PDF](https://github.com/GiZano/QuakeGuard/releases/download/v1.2.2/QuakeGuard_Technical_Report_v1.2.2.pdf) — [DOI 10.5281/zenodo.22208913](https://doi.org/10.5281/zenodo.22208913)
+*   **Release:** [v2.0.1 — Hybrid Infrastructure & GNSS Automation](https://github.com/GiZano/QuakeGuard/releases/tag/v2.0.1) — [Whitepaper PDF](https://github.com/GiZano/QuakeGuard/releases/download/v2.0.1/QuakeGuard_Technical_Report_v2.0.1.pdf) — [DOI 10.5281/zenodo.22208913](https://doi.org/10.5281/zenodo.22208913)

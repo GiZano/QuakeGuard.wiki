@@ -11,7 +11,7 @@ This guide addresses common operational issues, system behaviors, and usage scen
 *   **I2C Connection Errors (e.g., ADXL345 not found):**
     Double-check the software I2C mapping. Ensure SDA is on GPIO 7 and SCL is on GPIO 8. Remember that the ADXL345 requires 3.3V, not 5V.
 *   **Failed Provisioning (Backend rejects registration):**
-    If the device prints a `401 Unauthorized` or `403 Forbidden` during the handshake, ensure the `SERVER_HOST` in your config points to the correct ngrok URL or local IP, and that the backend is actively running.
+    If the device prints a `401 Unauthorized` or `403 Forbidden` during the handshake, ensure the `SERVER_HOST` in your config points to the correct Cloudflare URL or local IP, and that the backend is actively running.
 
 ## Backend Troubleshooting
 
