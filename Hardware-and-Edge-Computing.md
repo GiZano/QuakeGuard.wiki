@@ -24,7 +24,7 @@ The implementation utilizes a custom, memory-efficient `RingBuffer` template cla
 
 *   **Short-Term Window (STA):** 100 samples (1 second).
 *   **Long-Term Window (LTA):** 1000 samples (10 seconds).
-*   **Trigger Condition:** An earthquake is registered when the STA/LTA ratio exceeds `1.8f`, provided the STA absolute value is above the noise floor.
+*   **Trigger Condition:** An earthquake is registered when the STA/LTA ratio exceeds `1.8f`, provided the STA absolute value is above the noise floor. *(Note: The firmware deployed on edge nodes uses this more sensitive threshold of `1.8f` to ensure no P-waves are missed in the field, whereas a stricter ratio of `2.4` is used specifically in the offline SIL calibration to certify a theoretical 0% False Alarm Rate bound.)*
 
 ## FreeRTOS Task Architecture
 
