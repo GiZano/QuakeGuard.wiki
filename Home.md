@@ -20,6 +20,7 @@ QuakeGuard is a distributed, high-throughput Earthquake Early Warning (EEW) syst
 
 *   [Glossary of Terms](Glossary) — *updated v1.2.2: SerialFallback, RetentionRing, offline clock*
 *   [Troubleshooting & Usage Guide](Troubleshooting-and-Usage)
+*   [Hardware Bill of Materials (BOM)](Bill-of-Materials)
 *   [Contest & Academic Context](Contest-and-Academic-Context)
 
 ## Project & Licensing Information
