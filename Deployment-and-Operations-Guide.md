@@ -49,6 +49,17 @@ python -m tests.stress_test
 ```
 A successful run ends with `🏆 SYSTEM CERTIFIED`.
 
+## Observability & Telemetry Dashboards
+
+System health and network latency are continuously monitored through a Grafana container. To eliminate manual configuration, QuakeGuard leverages Grafana's automated provisioning system:
+*   **Data Sources:** Natively mounts the TimescaleDB connection parameters.
+*   **Dashboards:** The "Mission Control" JSON dashboard is mounted automatically.
+
+Upon executing `docker compose up -d`, Grafana exposes port `3000` with a fully configured 3-tier dashboard:
+1.  **Live Seismograph:** Aggregated real-time Magnitude (PGA) and alert tables.
+2.  **IoT Telemetry:** Node counts, RSSI bar gauges, and ESP32 free heap stability.
+3.  **Backend Latency:** End-to-end packet latency and ingestion throughput (Events/sec).
+
 ## Testing & CI/CD Pipeline
 
 To maintain production-grade reliability, QuakeGuard is backed by a rigorous Continuous Integration and Continuous Deployment (CI/CD) pipeline running on GitHub Actions:
